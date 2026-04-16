@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "FR → AR Selection Translator",
+  "version": "1.0.0",
+  "description": "Select French text on any web page to instantly see Arabic translation.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://translate.googleapis.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "FR → AR Translator"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["test.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
